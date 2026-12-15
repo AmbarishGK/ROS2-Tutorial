@@ -59,9 +59,9 @@ Topic names now go after `--topics`: `ros2 bag record --topics /a /b`. See [Less
 
 ## Nav2 does not move the robot
 
-- Set the starting pose with **2D Pose Estimate** first. Until then there is no `map` frame.
-- If the Navigation 2 panel in RViz says inactive, click **Startup**.
-- Give it time. On slow computers Nav2 can take a minute to become active.
+- Set the starting pose with **2D Pose Estimate** first. Until then there is no `map` frame, and the planner and controller do not start.
+- Set it within a minute of starting. If the terminal shows `Failed to activate`, goals are rejected: press ++ctrl+c++ and launch again.
+- Check that the navigator is running: `ros2 lifecycle get /bt_navigator` should print `active [3]`.
 
 ## Docker build fails
 

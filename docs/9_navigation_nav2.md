@@ -30,7 +30,7 @@ ros2 launch nav2_bringup tb3_simulation_launch.py headless:=False
 
 This starts Gazebo with the TurtleBot 3 world, the robot, all Nav2 nodes, and RViz. `headless:=False` shows the Gazebo window. Leave it out (on macOS or a slow computer) to run Gazebo without a window. RViz still opens.
 
-Wait until the terminal prints `Managed nodes are active`. If the **Navigation 2** panel in RViz still says inactive, click **Startup**.
+Wait until RViz shows the map. The terminal prints `Managed nodes are active` once the map server and AMCL are ready. The rest of Nav2 (planner, controller, navigator) waits for Step 2, so go on to it straight away.
 
 ## Step 2: Tell the robot where it is
 
@@ -39,7 +39,17 @@ At first the robot does not know where it is on the map, so RViz shows errors ab
 1. Click **2D Pose Estimate** in the top toolbar of RViz.
 2. Click on the map where the robot is, hold, drag to the right to show which way it faces, and let go.
 
-A cloud of small green arrows appears around the robot. These are AMCL's guesses. The map, the costmaps (colored areas around walls) and the robot model now line up.
+A cloud of small green arrows appears around the robot. These are AMCL's guesses. The map, the costmaps (colored areas around walls) and the robot model now line up, and the terminal prints `Managed nodes are active` a second time. Now all of Nav2 is running.
+
+You can also set the starting pose from the command line instead of clicking. This does the same as **2D Pose Estimate** for the default start position:
+
+```bash
+ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped \
+  "{header: {frame_id: map}, pose: {pose: {position: {x: -2.0, y: -0.5}, orientation: {w: 1.0}}}}"
+```
+
+!!! warning "Do this within a minute"
+    The costmaps need to know where the robot is on the map before they can start, and they wait up to 60 seconds for it. If you are slower, the terminal shows `Failed to activate` and goals are rejected. Press ++ctrl+c++ in Terminal 1 and start again from Step 1.
 
 ## Step 3: Send a goal in RViz
 
@@ -63,13 +73,6 @@ The feedback shows `distance_remaining` going down. At the end you see `Goal fin
 
 !!! warning "Always set the frame"
     `header: {frame_id: map}` says the goal position is in map coordinates. Without it, the goal has no frame and Nav2 may reject it or read it wrong.
-
-You can also set the starting pose from the command line instead of clicking. This does the same as **2D Pose Estimate** for the default start position:
-
-```bash
-ros2 topic pub --once /initialpose geometry_msgs/msg/PoseWithCovarianceStamped \
-  "{header: {frame_id: map}, pose: {pose: {position: {x: -2.0, y: -0.5}, orientation: {w: 1.0}}}}"
-```
 
 ## Step 5: Look inside
 

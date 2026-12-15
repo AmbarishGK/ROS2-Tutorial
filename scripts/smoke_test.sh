@@ -175,12 +175,17 @@ fi
 if [ "$MODE" = "nav2-only" ]; then
   step "Lesson 9: Nav2 with the TurtleBot 3 simulation, headless"
   bg nav2 ros2 launch nav2_bringup tb3_simulation_launch.py headless:=True use_rviz:=False
-  wait_for "Nav2 is active" "ros2 lifecycle get /bt_navigator" "active [3]" 300
+  wait_for "AMCL is active" "ros2 lifecycle get /amcl" "active [3]" 180
   # Same as clicking "2D Pose Estimate" in RViz: the robot starts at (-2.0, -0.5).
+  # The rest of Nav2 waits for this pose (its costmaps need map -> base_link), and
+  # gives up after 60 seconds, so it has to come early, like in the lesson.
   ros2 topic pub -t 3 -r 1 /initialpose geometry_msgs/msg/PoseWithCovarianceStamped \
     "{header: {frame_id: map}, pose: {pose: {position: {x: -2.0, y: -0.5}, orientation: {w: 1.0}}}}" \
     >/dev/null 2>&1
   wait_for "AMCL publishes map -> odom" "timeout 5 ros2 run tf2_ros tf2_echo map odom" "Translation:" 60
+  if ! wait_for "Nav2 is active" "ros2 lifecycle get /bt_navigator" "active [3]" 180; then
+    echo "        Nav2 errors:"; grep -E "ERROR|Failed" "$LOG/nav2.log" | tail -15 | sed 's/^/        /'
+  fi
   check "robot drives to a goal 1 m ahead" \
     "timeout 240 ros2 action send_goal /navigate_to_pose nav2_msgs/action/NavigateToPose \
      '{pose: {header: {frame_id: map}, pose: {position: {x: -1.0, y: -0.5}, orientation: {w: 1.0}}}}'" \
