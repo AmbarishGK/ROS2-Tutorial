@@ -1,190 +1,58 @@
-# ROS 2 Connected Course (Humble, Jammy)
+# ROS 2 Tutorial
 
-This ROS 2 course is designed to run on  
-**Linux**, **Windows (WSL2 + WSLg)**, and **macOS (XQuartz)** - all using **one Docker image**.
+Learn ROS 2 by doing. You start with a simulated turtle and finish with a robot that drives itself around a map.
 
-> This repository contains tutorials, example code, and a Docker environment to help you learn and experiment with **ROS 2 Humble Hawksbill** and related tools (RViz2, Gazebo Classic, colcon, rosdep, etc.).
+Every command on this site was run and checked on **ROS 2 Lyrical Luth** (the newest long-term release, supported until May 2031) with **Gazebo Jetty**. An automatic test runs all the lessons again every week, so you can trust that the steps still work.
 
-For more information about ROS 2 Humble, visit the official documentation:  
-👉 [https://docs.ros.org/en/humble](https://docs.ros.org/en/humble)
+[Start with setup](0_getting_started.md){ .md-button .md-button--primary }
+[Cheat sheet](CHEATSHEET.md){ .md-button }
 
----
+## Who this is for
 
-## 📘 Course Overview
+- You know basic Linux terminal commands (`cd`, `ls`, running a command).
+- You can read a little Python. You do not need to be an expert.
+- You have never used ROS, or you used ROS 1 or an older ROS 2 and want to catch up.
 
-This project is part of coursework for **CMPE 249 - Intelligent Autonomous Systems** at **San José State University (SJSU)**.
+## What you need
 
-It provides a structured, classroom-ready introduction to ROS 2 with practical exercises in simulation, perception, and control.
+- A computer with Linux, Windows 10/11, or macOS. Both Intel/AMD and ARM (Apple Silicon) work.
+- About 15 GB of free disk space and 8 GB of RAM. Gazebo and Nav2 like more.
+- Docker, or Ubuntu 26.04 if you prefer to install ROS 2 directly. The [setup page](0_getting_started.md) covers both.
 
-- **Start with Tutorial 0** → Pull and run the Docker container.  
-- **Then follow Tutorials 1-13** in order for progressive learning.  
-- Compatible with Linux, Windows, and macOS using containerization.
+## What you will learn
 
----
+| # | Lesson | You will |
+|---|--------|----------|
+| 1 | [Nodes, topics, services and actions](1_nodes_topics_services.md) | Drive a turtle and look at how ROS programs talk to each other |
+| 2 | [Parameters and launch files](2_parameters_and_launchfiles.md) | Change settings while a program runs and start many programs with one command |
+| 3 | [Your first package](3_create_package_pubsub.md) | Write a Python publisher and subscriber and build them with colcon |
+| 4 | [Writing services](4_services_and_actions.md) | Write a service server and client in Python |
+| 5 | [TF2 and RViz](5_tf2_and_rviz2.md) | Publish coordinate frames and see them in 3D |
+| 6 | [Describe a robot with URDF](6_urdf_robot_description.md) | Build a small two-wheeled robot model |
+| 7 | [Gazebo basics](7_gazebo_empty_world_and_spawn.md) | Start the Gazebo simulator and put your robot in it |
+| 8 | [Sensors and driving in Gazebo](8_gazebo_sensors_and_plugins.md) | Add a LiDAR, drive the robot, and bridge the data to ROS |
+| 9 | [Navigation with Nav2](9_navigation_nav2.md) | Send a robot to a goal on a map and watch it plan a path |
+| 10 | [Record and replay with rosbag2](10_record_and_replay_rosbag2.md) | Save data from a run and play it back |
+| 11 | [Debugging tools](11_rqt_rviz_tf_debugging.md) | Use rqt, RViz, `ros2 doctor` and the TF tools to find problems |
+| 12 | [Custom interfaces and lifecycle nodes](12_custom_interfaces_and_lifecycle.md) | Define your own message and service, and control a lifecycle node |
+| 13 | [Many robots and networking](13_multi_robot_and_networking.md) | Run more than one robot with namespaces and keep networks apart with domain IDs |
 
-## 🐳 Docker Image Information
+Do the lessons in order. Each one takes about 20 to 40 minutes.
 
-Pre-built multi-architecture image available on Docker Hub:
+## How the lessons work
 
-**Repository:**
-```
-ambarishgk007/ros2-humble-rviz-gazebo:jammy
-```
+- Code blocks have a copy button in the top right corner.
+- When a lesson says **Terminal 1** and **Terminal 2**, open a new terminal for each one. The [setup page](0_getting_started.md#open-more-terminals) shows how.
+- Every lesson ends with a short recap and a few things to try on your own.
+- All example code lives in the [`examples/`](https://github.com/AmbarishGK/ROS2-Tutorial/tree/main/examples) folder of the repository. The Docker image already has it built.
 
-**Pull command:**
-```bash
-docker pull ambarishgk007/ros2-humble-rviz-gazebo:jammy
-```
+!!! tip "Stuck?"
+    Check the [troubleshooting page](troubleshooting.md) first. If that does not help, [open an issue](https://github.com/AmbarishGK/ROS2-Tutorial/issues) and say which lesson and step you were on.
 
-The image automatically detects and runs on:
-- `amd64` (Intel / AMD laptops & desktops)
-- `arm64` (Apple Silicon, Jetson boards, etc.)
+## Official documentation
 
-No authentication or keys are needed - the image is public.
+This tutorial is a guided path. For full details, use the official docs:
 
----
-
-## ⚙️ Installing Docker
-
-### Linux (Ubuntu / Debian)
-```bash
-sudo apt update
-sudo apt install ca-certificates curl gnupg
-sudo install -m 0755 -d /etc/apt/keyrings
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
-echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-sudo apt update
-sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-```
-Then add yourself to the Docker group:
-```bash
-sudo usermod -aG docker $USER
-newgrp docker
-```
-
-### Windows 11 / 10
-1. Install **Docker Desktop** → [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop)  
-2. Enable **WSL2** and install Ubuntu from the Microsoft Store.  
-3. Open Ubuntu (WSL2) and follow the Linux quick start below.
-
-### macOS
-1. Install **Docker Desktop for Mac** → [https://www.docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop)  
-2. Install **XQuartz** for GUI apps → [https://www.xquartz.org/](https://www.xquartz.org/)  
-3. Restart your Mac after installation.
-
----
-
-## 🚀 Quick Start Guide
-
-### 🐧 Linux (X11)
-```bash
-xhost +local:
-docker run -it --rm --name ros2course   -e DISPLAY=$DISPLAY -e QT_X11_NO_MITSHM=1   -v /tmp/.X11-unix:/tmp/.X11-unix:ro   -v $(pwd):/home/ros/ros2_tutorial   --device /dev/dri   ambarishgk007/ros2-humble-rviz-gazebo:jammy
-```
-
-### 🪟 Windows 11 (WSL2 + WSLg)
-```bash
-docker run -it --rm --name ros2course   -e DISPLAY=$DISPLAY   -e WAYLAND_DISPLAY=$WAYLAND_DISPLAY   -e XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR   -e PULSE_SERVER=$PULSE_SERVER   -v /tmp/.X11-unix:/tmp/.X11-unix   -v /mnt/wslg:/mnt/wslg   -v $(pwd):/home/ros/ros2_tutorial   --device /dev/dri --device /dev/dxg   ambarishgk007/ros2-humble-rviz-gazebo:jammy
-```
-
-### 🍎 macOS (XQuartz)
-```bash
-xhost + 127.0.0.1
-docker run -it --rm --name ros2course   -e DISPLAY=host.docker.internal:0   -e QT_X11_NO_MITSHM=1   -v $(pwd):/home/ros/ros2_tutorial   ambarishgk007/ros2-humble-rviz-gazebo:jammy
-```
-
----
-
-## 🧠 Using the Container
-
-Open a **new terminal** into the same container:
-```bash
-docker exec -it ros2course bash
-source /opt/ros/humble/setup.bash
-```
-
-**Inside the container you can run:**
-```bash
-rviz2                # Open RViz2 GUI
-gazebo               # Open Gazebo Classic
-ros2 run demo_nodes_cpp talker
-ros2 run demo_nodes_cpp listener
-```
-
----
-
-## 🔍 Verify GUI
-```bash
-xeyes        # tiny X11 test window
-glxinfo -B   # check OpenGL renderer info
-```
-
----
-
-## 📚 Tutorials
-
-All tutorials are in the `docs/` folder and published online:
-
-👉 [https://ambarishgk007.github.io/ROS2-Tutorial/](https://ambarishgk007.github.io/ROS2-Tutorial/)
-
-| Tutorial | Topic |
-|-----------|--------|
-| 0 | Getting Started |
-| 1 | Nodes, Topics, and Services |
-| 2 | Parameters and Launch Files |
-| 3 | Create a Package (Pub/Sub) |
-| 4 | Services and Actions |
-| 5 | TF2 and RViz2 |
-| 6 | URDF and Robot Description |
-| 7 | Gazebo - Empty World & Spawn |
-| 8 | Gazebo Sensors and Plugins |
-| 9 | Navigation (Nav2) |
-| 10 | Record & Replay (rosbag2) |
-| 11 | RQT, RViz, and TF Debugging |
-| 12 | Custom Interfaces and Lifecycle |
-| 13 | Multi-Robot and Networking |
-
----
-
-## 🧩 Support & Contribution
-
-- To fix typos or contribute new tutorials, open a **Pull Request**.  
-- To rebuild the Docker image locally:
-  ```bash
-  docker build -t ambarishgk007/ros2-humble-rviz-gazebo:jammy -f docker/Dockerfile .
-  ```
-
----
-
-## 🏁 Summary
-
-✔️ Prebuilt ROS 2 Humble environment with GUI tools  
-✔️ Works across Linux, macOS, and Windows  
-✔️ Includes all core tutorials 0-13  
-✔️ Open-source and free to use for learning  
-
-Enjoy your journey through **ROS 2 Connected Course!**
-
----
-
-## 🎓 Course Information & Acknowledgment
-
-This project was developed as part of the course  
-**CMPE 249 - Intelligent Autonomous Systems**  
-**Department of Computer Engineering, San José State University (SJSU)**
-
-**Instructor:**  
-[**Dr. Kaikai Liu**](https://www.sjsu.edu/cmpe/faculty/tenure-line/kaikai-liu.php) - Course Instructor, CMPE 249  
-*(Guided the course framework, robotics lab setup, and simulation-based learning environment.)*
-
-**Student / Developer:**  
-*Ambarish G.K* - Developer of the ROS 2 Connected Course environment, Docker setup, and documentation.  
-
-**Term:** Fall 2025  
-**Institution:** San José State University, California, USA  
-
----
-
-**Author:** [Ambarish G.K](https://github.com/ambarishgk)  
-**LinkedIn:** [Ambarish G.K](https://www.linkedin.com/in/ambarishgk/)  
-**Docker Hub:** [ambarishgk007/ros2-humble-rviz-gazebo](https://hub.docker.com/r/ambarishgk007/ros2-humble-rviz-gazebo)
+- [ROS 2 Lyrical documentation](https://docs.ros.org/en/lyrical/)
+- [Gazebo Jetty documentation](https://gazebosim.org/docs/jetty/)
+- [Nav2 documentation](https://docs.nav2.org/)

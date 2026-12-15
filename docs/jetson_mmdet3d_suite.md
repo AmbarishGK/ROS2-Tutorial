@@ -1,4 +1,8 @@
 # Jetson MMDetection3D Suite  
+
+!!! warning "Written for ROS 2 Humble, not re-tested"
+    This project was written for ROS 2 Humble and an NVIDIA GPU, and has not been updated or tested for ROS 2 Lyrical like the main lessons. See [Perception projects](perception_projects.md).
+
 ### Torch 2.1 + CUDA 12.2 + MMDetection3D 1.4.0 (PointPillars demo)  
 _All inside a single GPU accelerated container for Jetson Orin (JetPack 6 / L4T r36.x)_
 
