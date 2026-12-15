@@ -1,0 +1,50 @@
+name: Test the tutorial
+
+# Builds the tutorial Docker image and runs every lesson's commands headless.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday, to catch upstream ROS 2 changes
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lessons:
+    name: Lessons (${{ matrix.arch }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the tutorial image
+        run: docker build -f docker/Dockerfile -t ros2-tutorial .
+
+      - name: Lessons 1 to 8 and 10 to 13
+        run: docker run --rm ros2-tutorial bash /home/ros/scripts/smoke_test.sh
+
+      - name: Lesson 9 (Nav2)
+        run: docker run --rm ros2-tutorial bash /home/ros/scripts/smoke_test.sh nav2-only
+
+  docs:
+    name: Docs site builds
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: mkdocs build --strict

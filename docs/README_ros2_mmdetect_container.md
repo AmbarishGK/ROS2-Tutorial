@@ -1,5 +1,9 @@
 # ROS 2 + MMDetection3D LiDAR Detection Container
 
+!!! warning "Written for ROS 2 Humble, not re-tested"
+    This project was written for ROS 2 Humble and an NVIDIA GPU, and has not been updated or tested for ROS 2 Lyrical like the main lessons. See [Perception projects](perception_projects.md).
+
+
 This container bundles **ROS 2 Humble** and **MMDetection3D** (PointPillars) for real‑time 3D object detection from LiDAR data.  
 It subscribes to `/velodyne_points`, runs inference on the GPU, and publishes 3D boxes for RViz 2.
 

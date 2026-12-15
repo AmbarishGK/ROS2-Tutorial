@@ -1,5 +1,9 @@
 # YOLO Example (ROS 2 + Docker)
 
+!!! warning "Written for ROS 2 Humble, not re-tested"
+    This project was written for ROS 2 Humble and an NVIDIA GPU, and has not been updated or tested for ROS 2 Lyrical like the main lessons. See [Perception projects](perception_projects.md).
+
+
 This example shows how to **run a pre-baked YOLOv8 demo** inside a Docker image, view annotated video in RViz, and understand the **node structure** so you can tweak it for your projects. No Docker *build* steps here—just **pull and run** the published image.
 
 > Image used: `docker pull ambarishgk007/ros2-yolo:humble`

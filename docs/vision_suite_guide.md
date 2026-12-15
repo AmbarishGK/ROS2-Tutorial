@@ -1,5 +1,9 @@
 # Vision Suite (YOLOv8 + mmdetection3d) — Docker Usage Guide
 
+!!! warning "Written for ROS 2 Humble, not re-tested"
+    This project was written for ROS 2 Humble and an NVIDIA GPU, and has not been updated or tested for ROS 2 Lyrical like the main lessons. See [Perception projects](perception_projects.md).
+
+
 This guide shows how to use the **combined CUDA Docker image** that bundles:
 - **ROS 2 Humble Desktop** (rviz2, cv_bridge, image_transport, vision_msgs, etc.)
 - **Ultralytics YOLOv8** for 2D image/video detection

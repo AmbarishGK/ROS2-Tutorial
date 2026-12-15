@@ -1,5 +1,9 @@
 
 # ROS 2 Vision Suite  
+
+!!! warning "Written for ROS 2 Humble, not re-tested"
+    This project was written for ROS 2 Humble and an NVIDIA GPU, and has not been updated or tested for ROS 2 Lyrical like the main lessons. See [Perception projects](perception_projects.md).
+
 ### YOLO (2D) + MMDetection3D (3D LiDAR) + Core ROS 2 Demos  
 _All running inside a single GPU-accelerated container_
 

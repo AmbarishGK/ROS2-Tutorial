@@ -1,0 +1,6 @@
+# Parameters for the node named "sim" in the "turtlesim1" namespace.
+/turtlesim1/sim:
+  ros__parameters:
+    background_r: 0
+    background_g: 80
+    background_b: 120

@@ -1,5 +1,9 @@
 # MMDetection3D LiDAR Demo (Docker)
 
+!!! warning "Written for ROS 2 Humble, not re-tested"
+    This project was written for ROS 2 Humble and an NVIDIA GPU, and has not been updated or tested for ROS 2 Lyrical like the main lessons. See [Perception projects](perception_projects.md).
+
+
 This tutorial shows how to run a **PointPillars** LiDAR object-detection demo from **MMDetection3D** using a prebuilt Docker image, with GUI display support on Linux, macOS, and Windows.
 
 > **Docker image**
