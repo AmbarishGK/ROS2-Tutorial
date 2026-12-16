@@ -131,7 +131,9 @@ check "static transform base_link -> camera_link" \
 check "moving transform base_link -> orbit" \
   "timeout 5 ros2 run tf2_ros tf2_echo base_link orbit" "Translation:"
 check "view_frames writes a PDF" "cd $LOG && ros2 run tf2_tools view_frames && ls $LOG" "frames_"
-check "RViz started" "ros2 node list" "/rviz"
+# stop_all stopped the ROS daemon in lesson 4, so the first "ros2 node list"
+# here starts a new one that may not have found RViz yet. Retry like lesson 1.
+wait_for "RViz started" "ros2 node list" "/rviz" 20
 stop_all
 
 step "Lesson 6: URDF"
