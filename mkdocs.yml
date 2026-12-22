@@ -1,7 +1,7 @@
 site_name: ROS 2 Tutorial
 site_description: A hands-on ROS 2 tutorial for beginners. Nodes, topics, launch files, TF, URDF, Gazebo, Nav2 and more, all tested on ROS 2 Lyrical.
 site_author: Ambarish G K
-site_url: https://ambarishgk.github.io/ROS2-Tutorial/
+site_url: https://ambarishgk.com/ROS2-Tutorial/
 repo_url: https://github.com/AmbarishGK/ROS2-Tutorial
 repo_name: AmbarishGK/ROS2-Tutorial
 edit_uri: edit/main/docs/
