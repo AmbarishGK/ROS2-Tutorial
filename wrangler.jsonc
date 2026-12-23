@@ -1,0 +1,16 @@
+// Cloudflare settings for the course site (a Worker that only serves files, no code).
+// Cloudflare builds and publishes the main branch by itself after every merge.
+// Docs: https://developers.cloudflare.com/workers/static-assets/
+{
+  "name": "ros2-tutorial",
+  "compatibility_date": "2026-12-01",
+  "build": {
+    "command": "python3 -m pip install -r requirements.txt && python3 -m mkdocs build --strict"
+  },
+  "assets": {
+    // mkdocs writes the site here. It is shown under /ROS2-Tutorial/.
+    "directory": "./site",
+    "base_path": "/ROS2-Tutorial",
+    "not_found_handling": "404-page"
+  }
+}
