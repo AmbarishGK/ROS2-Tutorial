@@ -2,7 +2,7 @@
 
 A hands-on ROS 2 tutorial for beginners. Start with a simulated turtle and finish with a robot that navigates on its own.
 
-**Read it here: <https://ambarishgk.github.io/ROS2-Tutorial/>**
+**Read it here: <https://ambarishgk.com/ROS2-Tutorial/>**
 
 [![Test the tutorial](https://github.com/AmbarishGK/ROS2-Tutorial/actions/workflows/test.yml/badge.svg)](https://github.com/AmbarishGK/ROS2-Tutorial/actions/workflows/test.yml)
 
@@ -19,7 +19,7 @@ cd ROS2-Tutorial
 docker build -f docker/Dockerfile -t ros2-tutorial .
 ```
 
-Then follow [Setup](https://ambarishgk.github.io/ROS2-Tutorial/0_getting_started/) to start the container with graphics on your system.
+Then follow [Setup](https://ambarishgk.com/ROS2-Tutorial/0_getting_started/) to start the container with graphics on your system.
 
 ## What is in this repository
 
@@ -47,11 +47,11 @@ pip install -r requirements.txt
 mkdocs serve
 ```
 
-Open <http://127.0.0.1:8000/>. The site is published to GitHub Pages by `.github/workflows/mkdocs.yml` when changes reach `main`.
+Open <http://127.0.0.1:8000/>. Cloudflare builds and publishes the site when changes reach `main` (settings in `wrangler.jsonc`).
 
 ## Credits
 
-Written by [Ambarish G K](https://github.com/AmbarishGK). It began as course material for CMPE 249 Intelligent Autonomous Systems at San José State University (Fall 2025, instructor Dr. Kaikai Liu). See [About](https://ambarishgk.github.io/ROS2-Tutorial/about/).
+Written by [Ambarish G K](https://github.com/AmbarishGK). It began as course material for CMPE 249 Intelligent Autonomous Systems at San José State University (Fall 2025, instructor Dr. Kaikai Liu). See [About](https://ambarishgk.com/ROS2-Tutorial/about/).
 
 ## License
 
